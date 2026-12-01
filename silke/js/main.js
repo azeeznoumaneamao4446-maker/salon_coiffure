@@ -254,14 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.querySelectorAll("button").forEach((button) => {
-    const label = button.getAttribute("aria-label") || "";
-    if (/Lire la vidéo/.test(label)) {
-      button.addEventListener("click", () => {
-        alert("Vidéo bientôt disponible.");
-      });
-    }
-  });
   // Menu mobile
   const menu = document.getElementById("m-menu");
   const open = document.querySelector('[aria-label="Ouvrir le menu"]');

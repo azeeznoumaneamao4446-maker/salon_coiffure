@@ -12,6 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;700&family=Manrope:wght@300;400&display=swap"
     />
     <link rel="stylesheet" href="css/style.css?v=8" />
+    <link rel="stylesheet" href="css/calendar.css" />
     <link rel="stylesheet" href="css/footer.css?v=10" />
     <style>
       .reveal {
@@ -299,26 +300,12 @@
                 Avec soin
               </p>
             </div>
-            <button
-              aria-label="Lire la vidéo : Votre style, notre savoir-faire"
-              class="hero-mobile-video group absolute right-[4%] top-[130px] z-10
-                w-[120px] overflow-hidden rounded-[10px] bg-card p-2 text-center shadow-soft"
-            >
-              <div class="relative">
-                <img
-                  src="images/brush.jpg"
-                  alt=""
-                  loading="lazy"
-                  width="816"
-                  height="816"
-                  class="img-zoom h-[70px] w-full object-contain"
-                /><span
-                  class="absolute left-1/2 top-1/2 grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-[10px] shadow-soft"
-                  >▶</span
-                >
-              </div>
-              <p class="mt-1 text-[10px] leading-tight">Votre style, notre savoir-faire</p>
-            </button>
+            <div
+              aria-label="Calendrier des créneaux disponibles"
+              class="silke-calendar reveal"
+              data-calendar
+              role="region"
+            ></div>
           </section>
           <section
             id="services"
@@ -1319,6 +1306,7 @@
       </a>
     </nav>
     <script type="module" src="js/main.js?v=11"></script>
+    <script src="js/calendar.js" defer></script>
     <script src="js/footer.js?v=10"></script>
   </body>
 </html>

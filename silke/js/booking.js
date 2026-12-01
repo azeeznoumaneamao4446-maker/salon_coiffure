@@ -38,6 +38,7 @@ function getBookingContext() {
     from,
     profile,
     requestedService: (params.get("service") || "").slice(0, 100),
+    requestedDate: params.get("date") || "",
   };
 }
 
@@ -266,7 +267,9 @@ function initRenderedForm(container, context) {
   if (context.requestedService) {
     selectService(form, context.requestedService, context.profile);
   }
-
+  if (context.requestedDate >= localDate()) {
+    form.elements.namedItem("date").value = context.requestedDate;
+  }
   const updateField = (event) => {
     const field = event.target;
     if (field.name) {

@@ -6248,7 +6248,44 @@
 
   #pricing .swipe-carousel--pricing > .pricing-card {
     flex: 0 0 82%;
-    min-height: 350px;
+    justify-content: space-between;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    padding: 16px;
+  }
+
+  #pricing .pricing-card__label {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  #pricing .pricing-card__badge {
+    padding: 3px 9px;
+    font-size: 14px;
+  }
+
+  #pricing .pricing-card__price {
+    margin-top: 0;
+    font-size: clamp(28px, 8vw, 34px);
+    line-height: 0.95;
+  }
+
+  #pricing .pricing-card__desc {
+    margin-top: 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  #pricing .pricing-card__price + .pricing-card__desc {
+    margin-bottom: 0;
+  }
+
+  #pricing .pricing-card__btn {
+    height: 40px;
+    margin-top: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 14px;
   }
 
   #reviews .swipe-carousel--reviews > li {
@@ -6376,15 +6413,6 @@
     top: 48%;
     right: 16px;
     font-size: clamp(36px, 11vw, 48px);
-  }
-
-  .hero-mobile-video {
-    z-index: 5;
-    top: calc(clamp(380px, 60svh, 560px) - 72px);
-    right: 24px;
-    width: 120px;
-    max-width: calc(100vw - 48px);
-    transform: rotate(4deg);
   }
 
   .hero-mobile-copy {
