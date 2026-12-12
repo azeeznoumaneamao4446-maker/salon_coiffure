@@ -34,11 +34,24 @@ function getBookingContext() {
     : from === "homme.html"
       ? "homme"
       : "femme";
+  const requestedService = params.get("service") || "";
+  const requestedDate = params.get("date") || "";
+  const requestedTime = params.get("heure") || "";
+  const serviceOptions = profile === "homme" ? maleServices : femaleServices;
+  const parsedDate = new Date(`${requestedDate}T12:00:00`);
   return {
     from,
     profile,
-    requestedService: (params.get("service") || "").slice(0, 100),
-    requestedDate: params.get("date") || "",
+    requestedService: serviceOptions.includes(requestedService)
+      ? requestedService
+      : "",
+    requestedDate: /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)
+      && localDate(parsedDate) === requestedDate
+      && requestedDate >= localDate()
+      && parsedDate.getDay() !== 0
+      ? requestedDate
+      : "",
+    requestedTime: times.includes(requestedTime) ? requestedTime : "",
   };
 }
 
@@ -269,6 +282,9 @@ function initRenderedForm(container, context) {
   }
   if (context.requestedDate >= localDate()) {
     form.elements.namedItem("date").value = context.requestedDate;
+  }
+  if (context.requestedTime) {
+    form.elements.namedItem("time").value = context.requestedTime;
   }
   const updateField = (event) => {
     const field = event.target;

@@ -1,5 +1,7 @@
 // Silké Hair Spa — interactions en JavaScript pur
 
+const MOBILE_QUERY = "(max-width: 767px)";
+
 // Initialise un carrousel mobile et synchronise sa barre de progression.
 function initSwipeCarousel(containerSelector, progressSelector) {
   const container = document.querySelector(containerSelector);
@@ -10,7 +12,7 @@ function initSwipeCarousel(containerSelector, progressSelector) {
     return;
   }
 
-  const mobileViewport = matchMedia("(max-width: 767px)");
+  const mobileViewport = matchMedia(MOBILE_QUERY);
   let cardsRevealed = false;
   const updateProgress = () => {
     if (!mobileViewport.matches) {
@@ -160,13 +162,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookingSlot = document.querySelector("#booking-form-slot");
   const desktopBooking = matchMedia("(min-width: 768px)");
   const profile = document.body.dataset.profile === "homme" ? "homme" : "femme";
-  const from = profile === "homme" ? "homme.html" : "index.html";
   let bookingModulePromise;
+  let desktopPrefill;
+
+  try {
+    const storedPrefill = sessionStorage.getItem("silke_prefill");
+    if (storedPrefill) {
+      sessionStorage.removeItem("silke_prefill");
+      desktopPrefill = JSON.parse(storedPrefill);
+    }
+  } catch (error) {
+    console.error("Impossible de restaurer la réservation préparée.", error);
+  }
 
   // Charge le module uniquement lorsque la page d'accueil est en mode desktop.
   const loadBookingModule = () => {
     if (!bookingModulePromise) {
-      bookingModulePromise = import("./booking.js?v=1").catch((error) => {
+      bookingModulePromise = import("./booking.js?v=2").catch((error) => {
         bookingModulePromise = undefined;
         throw error;
       });
@@ -196,6 +208,37 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!bookingSlot.hasChildNodes()) {
         bookingModule.renderBookingForm(bookingSlot);
       }
+      if (
+        desktopPrefill &&
+        typeof desktopPrefill === "object" &&
+        !Array.isArray(desktopPrefill) &&
+        bookingSection
+      ) {
+        const form = bookingSlot.querySelector("form");
+        [["service", "service"], ["date", "date"], ["time", "heure"]]
+          .forEach(([name, parameter]) => {
+          const value = desktopPrefill[parameter];
+          const field = form?.elements.namedItem(name);
+          if (typeof value !== "string" || !field) return;
+          if (name === "service" || name === "time") {
+            const validOption = [...field.options].some((option) => {
+              return option.value === value;
+            });
+            if (!validOption) return;
+          }
+          if (name === "date" && (!/^\d{4}-\d{2}-\d{2}$/.test(value)
+            || value < field.min)) {
+            return;
+          }
+          field.value = value;
+        });
+        desktopPrefill = undefined;
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        bookingSection.scrollIntoView({
+          behavior: reduced ? "instant" : "smooth",
+          block: "start",
+        });
+      }
     } catch (error) {
       console.error("Impossible de charger le formulaire de réservation.", error);
     }
@@ -206,36 +249,79 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   void updateDesktopBooking();
 
-  // Réserve une demande en mobile ou fait défiler vers le formulaire desktop.
-  async function goBook(service = "", requestedProfile = profile) {
-    const bookingProfile = requestedProfile === "homme" ? "homme" : "femme";
-    if (matchMedia("(max-width: 767px)").matches) {
-      const params = new URLSearchParams({
-        profil: bookingProfile,
-        from,
-      });
-      if (service) params.set("service", service);
-      window.location.href = `reservation.html?${params.toString()}`;
+  async function goBook({
+    service = "",
+    date = "",
+    heure = "",
+    profil = profile,
+  } = {}) {
+    const bookingProfile = profil === "homme" || profil === "femme"
+      ? profil
+      : profile;
+    const from = window.location.pathname.endsWith("/homme.html")
+      ? "homme.html"
+      : "index.html";
+
+    if (window.matchMedia(MOBILE_QUERY).matches) {
+      const params = [];
+      if (service) params.push(`service=${encodeURIComponent(service)}`);
+      if (date) params.push(`date=${encodeURIComponent(date)}`);
+      if (heure) params.push(`heure=${encodeURIComponent(heure)}`);
+      params.push(`profil=${encodeURIComponent(bookingProfile)}`);
+      params.push(`from=${encodeURIComponent(from)}`);
+      window.location.href = `reservation_mobile.html?${params.join("&")}`;
       return;
     }
 
     if (!bookingSection) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    bookingSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     const bookingModule = await loadBookingModule();
     if (bookingSlot && !bookingSlot.hasChildNodes()) {
       bookingModule.renderBookingForm(bookingSlot);
     }
-    bookingModule.selectBookingService(
-      bookingSlot?.querySelector("form"),
-      service,
-      bookingProfile,
-    );
+    const form = bookingSlot?.querySelector("form");
+    bookingModule.selectBookingService(form, service, bookingProfile);
+    const dateField = form?.elements.namedItem("date");
+    if (date && dateField && date >= dateField.min) {
+      dateField.value = date;
+    }
+    const timeField = form?.elements.namedItem("time");
+    if (heure && timeField) {
+      const validTime = [...timeField.options].some((option) => {
+        return option.value === heure;
+      });
+      if (validTime) timeField.value = heure;
+    }
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const focusFirstEmptyField = () => {
+      const fields = [...(form?.querySelectorAll(
+        'input:not([type="hidden"]):not([type="checkbox"]), select, textarea',
+      ) || [])];
+      const firstEmptyField = fields.find((field) => !field.value);
+      firstEmptyField?.focus({ preventScroll: true });
+    };
+    if (reduced) {
+      bookingSection.scrollIntoView({ behavior: "instant", block: "start" });
+      focusFirstEmptyField();
+      return;
+    }
+
+    let focusTimer;
+    const focusAfterScroll = () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("scrollend", focusAfterScroll);
+      focusFirstEmptyField();
+    };
+    document.addEventListener("scrollend", focusAfterScroll, { once: true });
+    focusTimer = window.setTimeout(focusAfterScroll, 1500);
+    bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  window.goBook = goBook;
 
   document.addEventListener("click", async (event) => {
     if (!(event.target instanceof Element)) return;
-    const link = event.target.closest("[data-booking-link]");
+    const link = event.target.closest("[data-book]");
     if (
       !link ||
       event.button !== 0 ||
@@ -247,10 +333,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     event.preventDefault();
     try {
-      await goBook(link.dataset.book || "");
+      await goBook({
+        service: link.dataset.service || link.dataset.book || "",
+        date: link.dataset.date || "",
+        heure: link.dataset.heure || "",
+        profil: link.dataset.profil || profile,
+      });
     } catch (error) {
       console.error("Impossible d'ouvrir la réservation.", error);
-      window.location.assign(link.href);
     }
   });
 

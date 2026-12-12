@@ -33,16 +33,13 @@ function formatFullDate(date) {
   }).join("");
 }
 
-// Ouvre la réservation en transmettant la date et l'univers de la page.
 function openBooking(date) {
   selectedDate = date;
   renderCalendar();
-  const params = new URLSearchParams({
-    profil: profile,
-    from: profile === "homme" ? "homme.html" : "index.html",
+  window.goBook({
     date: dateKey(date),
+    profil: profile,
   });
-  window.location.href = `reservation.html?${params.toString()}`;
 }
 
 // Crée un bouton de jour et annonce sa date au lecteur d'écran.

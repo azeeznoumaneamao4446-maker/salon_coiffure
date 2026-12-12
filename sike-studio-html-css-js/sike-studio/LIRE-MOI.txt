@@ -1,0 +1,153 @@
+SIKÉ STUDIO — VERSION HTML / CSS / JAVASCRIPT
+
+1. Décompresse le ZIP en conservant tous les fichiers et le dossier assets.
+2. Ouvre dashboard.html dans un navigateur récent (Chrome, Firefox, Edge ou Safari).
+   Aucun compte, aucune installation et aucune connexion Internet nécessaires.
+
+Contenu :
+- dashboard.html : page du tableau de bord
+- css/dashboard.css : présentation et adaptation aux petits écrans
+- js/dashboard.js : rendez-vous, recherche, filtres, dépenses et calculs
+- assets/ : polices locales Poppins (licence incluse)
+
+IMPORTANT
+Cette version est autonome : elle ne se connecte pas à Lovable Cloud et ne
+reprend pas les données privées du salon. Les noms, rendez-vous et montants
+au premier lancement sont des exemples fictifs, pas les données réelles.
+Les portraits des coiffeurs utilisent les photos du salon lorsqu'elles sont
+disponibles, puis des initiales si une photo ne peut pas être chargée.
+
+Les modifications sont enregistrées uniquement dans ce navigateur via son
+stockage local. Elles ne sont pas partagées entre appareils. Le bouton de
+téléchargement dans le menu exporte les données en JSON pour les conserver.
+Il n'existe pas d'importation de sauvegarde dans cette version.
+Effacer les données du navigateur efface aussi les rendez-vous enregistrés.
+Certains navigateurs limitent la sauvegarde quand la page est ouverte depuis
+un fichier : en cas d'avertissement, exporte tes données avant de la fermer.
+
+Pour mettre le site en ligne, dépose tout le contenu de ce dossier sur un
+hébergement statique. Le stockage restera local, et non partagé.
+
+Fonctions : ajouter un rendez-vous, marquer terminé, rechercher un client,
+filtrer par coiffeur, voir tous les rendez-vous / ceux à venir, ajouter une
+dépense, actualiser automatiquement les chiffres et exporter les données.
+Les tarifs fournis sont des exemples modifiables dans app.js (services).
+
+DESCRIPTION DU TABLEAU DE BORD
+
+Fichiers principaux :
+- dashboard.html : affiche toute l'interface du tableau de bord.
+- css/dashboard.css : organise les couleurs, les cartes, les menus, les
+  fenêtres et l'adaptation aux écrans mobiles.
+- js/dashboard.js : gère les données, les listes, les filtres, les calculs,
+  les fenêtres de saisie et l'export JSON.
+- app.js : ancienne version autonome conservée dans le dossier.
+- styles.css : ancienne feuille de style conservée dans le dossier.
+
+Pour utiliser cette version, ouvre dashboard.html. Le navigateur charge
+css/dashboard.css et js/dashboard.js. La version reste autonome : elle ne
+nécessite aucun serveur, aucun compte ni aucune connexion Internet.
+
+Entête :
+- logo Silké Studio avec « HAIR SPA » ;
+- bouton circulaire représentant les notifications ;
+- champ de recherche « Chercher un client… » ;
+- avatar circulaire « S » ;
+- barre latérale avec les raccourcis principaux.
+
+Menu latéral :
+- accueil : affiche le tableau de bord complet ;
+- calendrier : ouvre le formulaire de création d'un rendez-vous ;
+- clients : ouvre la liste de tous les rendez-vous ;
+- équipe : affiche les coiffeurs et fait défiler jusqu'à leur zone ;
+- signe plus : ouvre le formulaire d'ajout d'une dépense ;
+- téléchargement : exporte les données au format JSON.
+
+Accueil :
+- message « Bonjour, Silké » ;
+- texte « Gère ton salon et tes rendez-vous ici ! » ;
+- portraits de l'équipe, avec nom, fonction et état au survol ou au clavier ;
+- filtres disponibles : Disponible, En prestation ou Absente ;
+- un clic sur un coiffeur filtre les rendez-vous, les revenus et le prochain
+  rendez-vous ; un second clic retire le filtre.
+
+Chiffre d'affaires :
+- montant total des rendez-vous terminés ;
+- étiquette « Total encaissé » ;
+- pourcentage d'évolution par rapport au mois précédent ;
+- graphique des cinq derniers mois ;
+- chaque barre présente son montant dans une infobulle.
+
+Prochain rendez-vous :
+- nom de la prestation ;
+- heure du rendez-vous ;
+- date complète ;
+- nom du coiffeur ;
+- nom du client ;
+- montant de la prestation ;
+- message « Aucun rendez-vous prévu » lorsqu'il n'y en a aucun.
+
+État des rendez-vous :
+- arc indiquant le pourcentage terminé ;
+- légende Terminés, En cours et À venir ;
+- le pourcentage est calculé à partir de tous les rendez-vous enregistrés.
+
+Derniers rendez-vous :
+- liste des trois rendez-vous les plus récents par défaut ;
+- bouton « Voir tout » pour ouvrir la liste complète ;
+- chaque ligne contient l'initiale du client, son nom, la prestation, la date,
+  le montant et son état ;
+- bouton « ✓ » pour marquer un rendez-vous comme terminé ;
+- le rendez-vous terminé affiche une coche statique ;
+- la recherche réduit la liste selon le nom du client.
+
+Liste complète des rendez-vous :
+- fenêtre présentant tous les rendez-vous ou uniquement les rendez-vous à
+  venir ;
+- titre adapté au filtre de coiffeur ou à la sélection des notifications ;
+- bouton de fermeture accessible avec la touche Échap ;
+- focus remis sur le bouton qui a ouvert la fenêtre après sa fermeture.
+
+Nouveau rendez-vous :
+- disponible depuis les boutons « + », « Nouveau RDV » et le calendrier ;
+- champs obligatoires : nom du client, prestation, coiffeur, date et heure ;
+- prestations proposées : Coupe & brushing, Coloration, Coupe homme,
+  Balayage et Soin profond ;
+- coiffeurs proposés : Olivia Laurent, Sophia Moreau, Monika Rivers,
+  Malik Diallo, Ibrahim Koné et Samuel Mensah ;
+- les montants sont calculés automatiquement selon la prestation ;
+- les données sont enregistrées dans le navigateur ;
+- un message confirme l'enregistrement ou signale une erreur.
+
+Dépenses et revenus :
+- pourcentage des dépenses par rapport au total dépenses + revenus ;
+- pourcentage des revenus ;
+- deux barres proportionnelles ;
+- montant total des dépenses ;
+- bouton « + » pour ouvrir le formulaire de dépense.
+
+Nouvelle dépense :
+- champ « Libellé » obligatoire ;
+- champ « Montant (FCFA) » obligatoire ;
+- seulement les montants positifs sont acceptés ;
+- l'ajout remet à jour les pourcentages et le total affiché.
+
+Bandeau Silké Studio :
+- indique « Chaque rendez-vous compte. » ;
+- propose directement « Nouveau RDV ».
+
+Notifications :
+- le bouton cloche ouvre tous les rendez-vous non terminés ;
+- la liste porte le titre « Rendez-vous à venir ».
+
+Export des données :
+- crée un fichier téléchargé nommé silke-studio-donnees.json ;
+- contient les rendez-vous, les dépenses, les coiffeurs et les prestations ;
+- permet de conserver une copie des données hors du navigateur.
+
+Stockage et confidentialité :
+- les données sont enregistrées dans le stockage local du navigateur ;
+- elles ne sont pas synchronisées entre appareils ;
+- effacer les données du navigateur supprime les rendez-vous et dépenses ;
+- les données affichées au premier lancement sont des exemples fictifs ;
+- les données ne sont envoyées à aucun serveur.
