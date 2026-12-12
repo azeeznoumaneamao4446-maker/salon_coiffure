@@ -5915,6 +5915,10 @@
 }
 
 /* ===== Réservation : panneau clair partagé ===== */
+#booking {
+  scroll-margin-top: 100px;
+}
+
 .booking-section {
   background: var(--background);
   padding: 72px 24px;
@@ -6396,23 +6400,27 @@
 
   .hero-mobile-art {
     z-index: 2;
-    right: 12px;
-    bottom: 108px;
-    left: 12px;
-    width: calc(100% - 24px);
+    --hero-word-top: 62%;
+    top: var(--hero-word-top);
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: max-content;
+    max-width: 100%;
+    translate: -50% 0;
     color: color-mix(in oklch, var(--card) 55%, transparent);
-    font-size: clamp(64px, 21vw, 110px);
+    font-size: clamp(60px, 23vw, 100px);
     letter-spacing: -0.02em;
-    line-height: 0.85;
+    line-height: 0.88;
     text-align: center;
     white-space: nowrap;
   }
 
   .hero-mobile-script {
     z-index: 4;
-    top: 48%;
+    top: 52%;
     right: 16px;
-    font-size: clamp(36px, 11vw, 48px);
+    font-size: clamp(24px, 8vw, 34px);
   }
 
   .hero-mobile-copy {
@@ -6421,41 +6429,63 @@
 
   .hero-mobile-label {
     margin: 0;
-    font-size: 12px;
+    font-size: 10px;
   }
 
   .hero-mobile-title {
     margin-top: 16px;
-    font-size: clamp(30px, 8.5vw, 40px);
+    font-size: clamp(26px, 8vw, 36px);
     line-height: 1.05;
   }
 
   .hero-mobile-description {
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 11px;
     line-height: 1.5;
   }
 
   .hero-mobile-booking {
-    height: 52px;
+    flex: 0 0 auto;
+    height: 46px;
+    min-height: 46px;
+    margin-top: 0;
+    padding: 0 16px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    width: calc(100vw - 48px);
+    gap: 10px;
+    flex-wrap: wrap;
+    row-gap: 10px;
     margin-top: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    font-size: 12px;
   }
 
   .hero-mobile-selector {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 16px;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    margin-top: 0;
   }
 
-  .hero-mobile-selector p {
-    margin: 0;
-    font-size: 12px;
+  .hero-mobile-selector .gender-toggle {
+    width: 135px;
+    height: 46px;
   }
+
+  .hero-mobile-selector .gender-toggle__btn {
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  .hero-mobile-selector .gender-toggle__btn,
 
   .hero-mobile-selector .gender-toggle__btn,
   .mobile-menu__gender .gender-toggle__btn {

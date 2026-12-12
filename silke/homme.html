@@ -11,7 +11,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;700&family=Manrope:wght@300;400&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css?v=9" />
+    <link rel="stylesheet" href="css/style.css?v=15" />
     <link rel="stylesheet" href="css/calendar.css" />
     <link rel="stylesheet" href="css/footer.css?v=10" />
     <style>
@@ -69,6 +69,13 @@
         }
       }
     </style>
+    <noscript>
+      <style>
+        #booking {
+          display: block !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body data-profile="homme">
     <div class="silke-motion mx-auto max-w-[1440px] overflow-hidden bg-card">
@@ -162,9 +169,9 @@
                 ☏
               </a>
               <a
-                href="reservation.html?profil=homme&amp;from=homme.html"
+                href="#booking"
                 class="pill site-header__cta"
-                data-booking-link
+                data-book
               >
                 Prendre rendez-vous
               </a>
@@ -223,38 +230,40 @@
                   Dans notre salon, des coiffeurs passionnés créent coupes, couleurs
                   et coiffages qui révèlent votre style — à chaque visite.
                 </p>
-                <a
-                  class="hero-mobile-booking pill mt-6 h-11 px-5 text-[12px]"
-                  data-booking-link
-                  href="reservation.html?profil=homme&amp;from=homme.html"
-                >
-                  Prendre rendez-vous
-                </a>
-                <div class="hero-mobile-selector hidden">
-                  <p>Vous cherchez pour :</p>
-                  <nav
-                    aria-label="Choisir l'univers"
-                    class="gender-toggle"
-                    data-active="1"
+                <div class="hero-actions">
+                  <a
+                    class="hero-mobile-booking pill mt-6 h-11 px-5 text-[12px]"
+                    data-book
+                    href="#booking"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="gender-toggle__indicator"
-                    ></span>
-                    <a
-                      href="index.html"
-                      class="gender-toggle__btn"
+                    Prendre rendez-vous
+                  </a>
+                  <div class="hero-mobile-selector hidden">
+                    <p class="sr-only">Vous cherchez pour :</p>
+                    <nav
+                      aria-label="Choisir l'univers"
+                      class="gender-toggle"
+                      data-active="1"
                     >
-                      Femme
-                    </a>
-                    <a
-                      href="homme.html"
-                      aria-current="page"
-                      class="gender-toggle__btn"
-                    >
-                      Homme
-                    </a>
-                  </nav>
+                      <span
+                        aria-hidden="true"
+                        class="gender-toggle__indicator"
+                      ></span>
+                      <a
+                        href="index.html"
+                        class="gender-toggle__btn"
+                      >
+                        Femme
+                      </a>
+                      <a
+                        href="homme.html"
+                        aria-current="page"
+                        class="gender-toggle__btn"
+                      >
+                        Homme
+                      </a>
+                    </nav>
+                  </div>
                 </div>
               </div>
             </div>
@@ -280,8 +289,8 @@
                   Dans notre salon, des coiffeurs passionnés créent coupes, couleurs et coiffages qui révèlent votre style — à chaque visite.
                 </p>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   class="mt-8 grid h-[130px] w-[130px] place-items-center rounded-full border border-foreground/70 text-[10px] transition-colors duration-300 hover:bg-foreground hover:text-primary-foreground"
                 >
                   Prendre rendez-vous
@@ -355,8 +364,8 @@
                        votre visage, pour un style facile au quotidien.
                     </p>
                     <a
-                      href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coupe%20homme"
-                      data-booking-link
+                      href="#booking"
+                      data-book
                       data-book="Coupe homme"
                       aria-label="En savoir plus sur Coupes &amp; dégradés"
                       class="mt-3 grid h-8 w-8 place-items-center rounded-full border border-foreground/70 bg-card/70 text-xs transition-colors duration-300 hover:bg-foreground hover:text-primary-foreground"
@@ -389,8 +398,8 @@
                        soin de barbe
                     </h3>
                     <a
-                      href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Barbe"
-                      data-booking-link
+                      href="#booking"
+                      data-book
                       data-book="Barbe"
                       aria-label="En savoir plus sur Rasage &amp; soin de barbe"
                       class="mt-3 grid h-8 w-8 place-items-center rounded-full border border-foreground/70 bg-card/70 text-xs transition-colors duration-300 hover:bg-foreground hover:text-primary-foreground"
@@ -424,8 +433,8 @@
                       blancs
                     </h3>
                     <a
-                      href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Cheveux%20blancs"
-                      data-booking-link
+                      href="#booking"
+                      data-book
                       data-book="Cheveux blancs"
                       aria-label="En savoir plus sur Camouflage des cheveux blancs"
                       class="mt-3 grid h-8 w-8 place-items-center rounded-full border border-foreground/70 bg-card/70 text-xs transition-colors duration-300 hover:bg-foreground hover:text-primary-foreground"
@@ -480,8 +489,8 @@
                   </div>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coupe%20homme"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Coupe homme"
                   aria-label="En savoir plus sur Coupes"
                   class="pill h-8 shrink-0 px-4 text-[9px]"
@@ -513,8 +522,8 @@
                   </div>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Cheveux%20blancs"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Cheveux blancs"
                   aria-label="En savoir plus sur Coloration"
                   class="pill h-8 shrink-0 px-4 text-[9px] bg-foreground text-primary-foreground"
@@ -538,8 +547,8 @@
                   </div>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Barbe"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Barbe"
                   aria-label="En savoir plus sur Barbe"
                   class="pill h-8 shrink-0 px-4 text-[9px]"
@@ -563,8 +572,8 @@
                   </div>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coiffage"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Coiffage"
                   aria-label="En savoir plus sur Coiffage"
                   class="pill h-8 shrink-0 px-4 text-[9px]"
@@ -588,8 +597,8 @@
                   </div>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Forfait%20mari%C3%A9"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Forfait marié"
                   aria-label="En savoir plus sur Forfait marié"
                   class="pill h-8 shrink-0 px-4 text-[9px]"
@@ -634,8 +643,8 @@
                   </p>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coiffage"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Coiffage"
                   class="shrink-0 pb-1 text-[10px] hover:text-script"
                 >
@@ -673,8 +682,8 @@
                   </p>
                 </div>
                 <a
-                  href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coiffage"
-                  data-booking-link
+                  href="#booking"
+                  data-book
                   data-book="Coiffage"
                   class="shrink-0 pb-1 text-[10px] hover:text-script"
                 >
@@ -723,8 +732,8 @@
                     Shampoing, coupe ciseaux ou tondeuse et coiffage.
                   </p>
                   <a
-                    href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coupe%20homme"
-                    data-booking-link
+                    href="#booking"
+                    data-book
                     class="pill pricing-card__btn pricing-card__btn--full"
                     data-book="Coupe homme"
                   >
@@ -753,8 +762,8 @@
                     Coupe, taille de barbe, serviette chaude et huile.
                   </p>
                   <a
-                    href="reservation.html?profil=homme&amp;from=homme.html&amp;service=Coupe%20%2B%20barbe"
-                    data-booking-link
+                    href="#booking"
+                    data-book
                     class="pill pricing-card__btn"
                     data-book="Coupe + barbe"
                   >
@@ -1206,8 +1215,8 @@
             </h2>
             <a
               class="pill mobile-booking-link"
-              data-booking-link
-              href="reservation.html?profil=homme&amp;from=homme.html"
+              data-book
+              href="#booking"
             >
               Prendre rendez-vous
             </a>
@@ -1220,18 +1229,18 @@
           <nav class="sk-nav" aria-label="Footer">
             <div class="sk-top">
               <div class="sk-col">
-                <a class="sk-home" href="#home">Silké Hair Spa — home</a>
-                <p>Hair cuts, color &amp; care</p>
+                <a class="sk-home" href="#home">Silké Hair Spa — accueil</a>
+                <p>Coupes, coloration &amp; soins</p>
                 <p>Curls, coils, waves &amp; bridal</p>
               </div>
               <div class="sk-col">
-                <p>Mon - Sat: 9:00am - 19:00pm</p>
+                <p>Lun. - sam. : 9 h - 19 h</p>
                 <a
                   class="sk-link"
-                  data-booking-link
-                  href="reservation.html?profil=homme&amp;from=homme.html"
+                  data-book
+                  href="#booking"
                 >
-                  Book an Appointment
+                  Prendre rendez-vous
                 </a>
               </div>
               <div class="sk-col sk-right">
@@ -1255,8 +1264,8 @@
                 </div>
               </div>
               <div class="sk-row sk-row-legal">
-                <p>© 2026 Silké Hair Spa. All rights reserved.</p>
-                <a class="sk-link sk-privacy" href="#contact">Privacy Policy</a>
+                <p>© 2026 Silké Hair Spa. Tous droits réservés.</p>
+                <a class="sk-link sk-privacy" href="#contact">Politique de confidentialité</a>
               </div>
             </div>
           </nav>
@@ -1298,14 +1307,14 @@
       <a href="#contact">Contact</a>
       <a
         class="mobile-menu__booking"
-        data-booking-link
-        href="reservation.html?profil=homme&amp;from=homme.html"
+        data-book
+        href="#booking"
       >
         Prendre rendez-vous
       </a>
     </nav>
-    <script type="module" src="js/main.js?v=12"></script>
-    <script src="js/calendar.js" defer></script>
-    <script src="js/footer.js?v=10"></script>
+    <script type="module" src="js/main.js?v=14"></script>
+    <script src="js/calendar.js?v=2" defer></script>
+    <script src="js/footer.js?v=11"></script>
   </body>
 </html>

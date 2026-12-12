@@ -760,6 +760,7 @@ function renderCatalogue() {
     const duration = escapeCatalogueText(item.duration);
     const image = escapeCatalogueText(item.image);
     const alt = escapeCatalogueText(`${item.name}, coiffure réalisée au salon Silké Hair Spa`);
+    const service = escapeCatalogueText(catalogueBookingService(item));
     return `
       <article class="catalogue-card" data-item-id="${item.id}">
         <button class="catalogue-card__photo" type="button" data-view="${item.id}"
@@ -774,8 +775,8 @@ function renderCatalogue() {
         <div class="catalogue-card__details">
           <button class="pill catalogue-card__action" type="button"
             data-view="${item.id}">Voir</button>
-          <button class="pill catalogue-card__action" type="button"
-            data-reserve="${item.id}">Réserver ce style</button>
+          <a class="pill catalogue-card__action" href="#booking"
+            data-book data-service="${service}">Réserver ce style</a>
         </div>
       </article>
     `;
@@ -824,10 +825,9 @@ function showMore() {
 
 // Ouvre la fiche détaillée de la coiffure sélectionnée.
 function onGalleryClick(event) {
-  const reserveButton = event.target.closest("[data-reserve]");
-  if (reserveButton) {
-    const item = catalogueItems.find((entry) => entry.id === reserveButton.dataset.reserve);
-    reserveStyle(item);
+  const bookingLink = event.target.closest("[data-book]");
+  if (bookingLink) {
+    closeCatalogue(false);
     return;
   }
   const viewButton = event.target.closest("[data-view]");
@@ -847,6 +847,7 @@ function renderViewer() {
   const duration = escapeCatalogueText(item.duration);
   const price = escapeCatalogueText(item.price);
   const alt = escapeCatalogueText(`${item.name}, coiffure réalisée au salon Silké Hair Spa`);
+  const service = escapeCatalogueText(catalogueBookingService(item));
   catalogueViewer.innerHTML = `
     <section class="catalogue-viewer__panel" role="dialog" aria-modal="true"
       aria-labelledby="catalogue-viewer-title" tabindex="-1">
@@ -862,8 +863,8 @@ function renderViewer() {
           <span>${duration}</span>
           <span>${price}</span>
         </p>
-        <button class="pill catalogue-viewer__reserve" type="button"
-          data-reserve-viewer="${item.id}">Réserver ce style</button>
+        <a class="pill catalogue-viewer__reserve" href="#booking"
+          data-book data-service="${service}">Réserver ce style</a>
       </div>
       <button class="catalogue-viewer__close" type="button"
         aria-label="Fermer">×</button>
@@ -887,8 +888,8 @@ function renderViewer() {
     .addEventListener("click", () => stepViewer(-1));
   catalogueViewer.querySelector(".catalogue-viewer__next")
     .addEventListener("click", () => stepViewer(1));
-  catalogueViewer.querySelector("[data-reserve-viewer]")
-    .addEventListener("click", () => reserveStyle(item));
+  catalogueViewer.querySelector("[data-book]")
+    .addEventListener("click", () => closeCatalogue(false));
   catalogueViewer.querySelector(".catalogue-viewer__close").focus();
 }
 
@@ -917,8 +918,7 @@ function stepViewer(direction) {
   renderViewer();
 }
 
-// Ferme le catalogue, préremplit la réservation et descend jusqu'au formulaire.
-function reserveStyle(item) {
+function catalogueBookingService(item) {
   const services = {
     Coupes: "Coupes sur mesure",
     "Tresses & vanilles": "Coiffage et brushing",
@@ -932,23 +932,7 @@ function reserveStyle(item) {
     "Coupes courtes": "Coupes sur mesure",
     "Coiffures de fête": "Coiffage et brushing",
   };
-  const booking = document.getElementById("booking");
-  const form = booking?.querySelector("form");
-  closeCatalogue(false);
-  if (form) {
-    const service = form.elements.namedItem("service");
-    const message = form.elements.namedItem("message");
-    if (service) {
-      service.value = services[item.category] || "Coupes sur mesure";
-    }
-    if (message) {
-      message.value = `Style souhaité : ${item.name}`;
-      message.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  }
-  booking?.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-  });
+  return services[item.category] || "Coupes sur mesure";
 }
 
 // Ferme la fenêtre et restaure le défilement ainsi que le focus d'origine.

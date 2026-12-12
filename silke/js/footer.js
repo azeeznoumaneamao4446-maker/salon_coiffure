@@ -27,14 +27,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  footer.querySelectorAll('a[href="#booking"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const booking = document.getElementById("booking");
-      if (!booking) {
-        return;
-      }
-      event.preventDefault();
-      booking.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    });
-  });
 });
