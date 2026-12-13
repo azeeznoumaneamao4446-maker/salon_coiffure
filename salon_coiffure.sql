@@ -31,7 +31,7 @@ CREATE TABLE `carte_fidelite` (
   `id_carte` int(11) NOT NULL,
   `numero_carte` varchar(20) NOT NULL,
   `points` int(11) NOT NULL DEFAULT 0,
-  `date_creation` date NOT NULL DEFAULT curdate(),
+  `date_creation` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `id_client` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
