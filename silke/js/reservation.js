@@ -1,18 +1,22 @@
 import { z } from "./vendor/zod.js";
 
 export const femaleServices = [
-  "Coupes sur mesure",
-  "Soins capillaires luxe",
+  "Coupes de précision",
+  "Soins capillaires de luxe",
   "Coloration experte",
-  "Soins à la kératine",
-  "Coiffage et brushing",
+  "Soin kératine",
+  "Afro naturel",
+  "Coupe & brushing",
+  "Tresses africaines",
   "Coiffure de mariée",
 ];
 export const maleServices = [
-  "Coupe homme",
-  "Coupe + barbe",
-  "Cheveux blancs",
-  "Barbe",
+  "Coupes & dégradés",
+  "Rasage & soin de barbe",
+  "Camouflage des cheveux blancs",
+  "Freeform",
+  "Tresses africaines",
+  "Afro naturel",
   "Coiffage",
   "Forfait marié",
 ];
@@ -75,19 +79,23 @@ export function selectService(form, requested, profile = "femme") {
   const aliases = profile === "homme"
     ? [
       [/barbe|rasage/, maleServices[1]],
-      [/cheveux blancs|color/, maleServices[2]],
+      [/cheveux blancs|color|camouflage/, maleServices[2]],
       [/coupe|precision|degrade/, maleServices[0]],
-      [/coiffage|brushing/, maleServices[4]],
-      [/marie|forfait/, maleServices[5]],
-      [/soin/, maleServices[3]],
+      [/freeform/, maleServices[3]],
+      [/tresse/, maleServices[4]],
+      [/afro|naturel/, maleServices[5]],
+      [/coiffage|brushing/, maleServices[6]],
+      [/marie|forfait/, maleServices[7]],
     ]
     : [
       [/coupe|precision|degrade/, femaleServices[0]],
       [/keratine/, femaleServices[3]],
-      [/color|blanc/, femaleServices[2]],
-      [/coiffage|brushing/, femaleServices[4]],
-      [/marie/, femaleServices[5]],
-      [/soin|barbe|rasage/, femaleServices[1]],
+      [/soin/, femaleServices[1]],
+      [/color|couleur/, femaleServices[2]],
+      [/afro|naturel/, femaleServices[4]],
+      [/coiffage|brushing/, femaleServices[5]],
+      [/tresse/, femaleServices[6]],
+      [/marie/, femaleServices[7]],
     ];
   const match = aliases.find(([pattern]) => pattern.test(normalized));
   if (match) select.value = match[1];

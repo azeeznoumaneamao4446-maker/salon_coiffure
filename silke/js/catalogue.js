@@ -626,12 +626,12 @@ const catalogueHomme = [
   },
   {
     id: "h34",
-    name: "Blond cendré",
+    name: "Brun cendré",
     category: "Couleurs",
     duration: "2 h 30",
     price: "dès 35 000 FCFA",
     image: "images/catalogue/homme/h34.jpg",
-    description: "Une nuance blond cendré avec un rendu équilibré.",
+    description: "Une nuance brun cendré avec un rendu équilibré.",
   },
   {
     id: "h35",
@@ -919,20 +919,26 @@ function stepViewer(direction) {
 }
 
 function catalogueBookingService(item) {
-  const services = {
-    Coupes: "Coupes sur mesure",
-    "Tresses & vanilles": "Coiffage et brushing",
-    "Boucles & naturel": "Soins capillaires luxe",
-    Couleurs: "Coloration experte",
-    Brushing: "Coiffage et brushing",
-    Mariage: "Coiffure de mariée",
-    Dégradés: "Coupes sur mesure",
-    Barbe: "Soins capillaires luxe",
-    "Twists & locks": "Coiffage et brushing",
-    "Coupes courtes": "Coupes sur mesure",
-    "Coiffures de fête": "Coiffage et brushing",
-  };
-  return services[item.category] || "Coupes sur mesure";
+  const isMale = item.id.startsWith("h");
+  const services = isMale
+    ? {
+        Dégradés: "Coupes & dégradés",
+        Barbe: "Rasage & soin de barbe",
+        "Twists & locks": "Tresses africaines",
+        "Coupes courtes": "Coupes & dégradés",
+        Couleurs: "Camouflage des cheveux blancs",
+        "Coiffures de fête": "Coiffage",
+      }
+    : {
+        Coupes: "Coupes de précision",
+        "Tresses & vanilles": "Tresses africaines",
+        "Boucles & naturel": "Afro naturel",
+        Couleurs: "Coloration experte",
+        Brushing: "Coupe & brushing",
+        Mariage: "Coiffure de mariée",
+      };
+  return services[item.category]
+    || (isMale ? "Coupes & dégradés" : "Coupes de précision");
 }
 
 // Ferme la fenêtre et restaure le défilement ainsi que le focus d'origine.
