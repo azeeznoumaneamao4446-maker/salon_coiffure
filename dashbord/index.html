@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Silké : tableau de bord</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dcdedc;color:#17241f;font:14px/1.5 Poppins,Arial,sans-serif;padding:28px 14px}
+.app{max-width:1180px;margin:auto;background:#fbfaf7;border-radius:28px;box-shadow:0 20px 50px #0001;display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden}
+nav{background:#143329;padding:24px 14px;display:flex;flex-direction:column;gap:4px}
+nav b{color:#fff;font-size:1.7rem;padding:0 12px 18px}nav a{color:#e6efe9;text-decoration:none;padding:10px 12px;border-radius:12px}
+nav a[aria-current]{background:#efc9a8;color:#143329;font-weight:600}nav .low{margin-top:auto}
+main{padding:24px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:1.5rem;margin:0 auto 0 0}h2{font-size:1rem;margin:0 0 12px}
+input,button{font:inherit;border:1px solid #d6d9d4;background:#fff;color:inherit;border-radius:12px;padding:8px 12px}button{cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:#efc9a8;display:grid;place-items:center;font-weight:600}
+#note{color:#67736d;margin:8px 0 18px}
+.card{background:#fff;border:1px solid #e8e9e4;border-radius:20px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.money{font-size:2.4rem;font-weight:600;line-height:1.2}
+.chart{display:flex;gap:10px;align-items:end;height:150px;margin-top:12px}.chart div{flex:1;text-align:center;font-size:11px}.chart i{display:block;background:#2f6b55;border-radius:8px 8px 3px 3px}
+.line{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}.line small{display:block;color:#67736d}
+.line input{width:110px}
+[hidden]{display:none!important}
+@media(max-width:760px){body{padding:0}.app{display:block;border-radius:0}nav{flex-direction:row;overflow-x:auto;padding:10px}nav b{display:none}nav a{white-space:nowrap}main{padding:14px}}
+
+body{background:#c4c4c4;color:#2b2b2b;font-family:Inter,Arial,sans-serif}
+.app{background:#ebeae8;border-radius:32px;grid-template-columns:100px minmax(0,1fr);box-shadow:0 30px 60px #0003}
+nav{background:#2e2e2e;border-radius:28px;margin:22px 0 22px 20px;padding:10px;gap:14px;align-items:center}
+nav a{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;flex:none}
+nav svg{width:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:#fff}nav a[aria-current] svg{stroke:#222}
+.brand{margin-right:auto;line-height:1.2}.brand b{display:block;font-size:1.3rem}.brand small{color:#888}
+.av{background:#2e2e2e;color:#fff}input,button{border-radius:99px}
+h1{font-size:2.3rem;margin:18px 0 0}h1 span{color:#8299c4}
+.card{background:transparent;border-color:#fff;border-radius:22px}
+.chart i{background:#8299c4;border-radius:9px}
+.two>.card:first-child{background:#86a3da;color:#fff;border:0}.two+.two>.card:first-child{background:transparent;color:inherit;border:1px solid #fff}.two>.card:first-child .chart i{background:#fff}
+.dark{background:#2e2e2e;border:0;color:#fff}
+.split{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.split b{display:block;font-size:2rem}
+.bar{display:flex;gap:8px;height:18px;margin-top:12px}.bar i{border-radius:7px}
+@media(max-width:760px){.app{display:block;border-radius:0}nav{margin:10px;justify-content:space-between;gap:4px}nav .low{margin:0}h1{font-size:1.7rem}}
+body{padding:0}.app{width:100%;max-width:none;margin:0;min-height:100vh;border-radius:0;box-shadow:none}
+</style></head><body><div class="app">
+<nav><a  href="#accueil" title="Accueil" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></a><a  href="#historique" title="Historique" aria-label="Historique"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg></a><a  href="#clients" title="Utilisateurs" aria-label="Utilisateurs"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c1-7 15-7 16 0"/></svg></a><a  href="#caisse" title="Portefeuille" aria-label="Portefeuille"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM15 11h6v3h-6z"/></svg></a><a  href="#parametres" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></a><a class="low" href="#aide" title="Aide" aria-label="Aide"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18v1"/></svg></a><a  href="index.html" title="Déconnexion" aria-label="Déconnexion"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h11M16 8l4 4-4 4"/></svg></a></nav>
+<main><header><span class="av logo">S</span><div class="brand"><small>Tableau de bord</small><b>Silké</b></div><button id="bell" aria-label="Demandes à venir"></button><input id="search" type="search" placeholder="Rechercher" aria-label="Rechercher"><span class="av" title="Profil du salon">SH</span></header><h1>Bonjour, <span id="title"></span></h1>
+<div id="note"></div>
+<div data-view="accueil"><div class="two"><section class="card"><h2>Revenu estimé, 7 prochains jours</h2><div class="money" id="week"></div><div class="chart" id="chart"></div></section>
+<section class="card"><h2 id="planTitle"></h2><div id="today"></div></section></div><section class="card"><h2>Services les plus demandés</h2><div class="split" id="split"></div><div class="bar" id="bar"></div></section><div class="two"><section class="card"><h2>Catalogue femme : 36 modèles</h2><div class="line"><span>Tresses & vanilles</span><strong>7</strong></div><div class="line"><span>Coupes</span><strong>5</strong></div><div class="line"><span>Boucles & naturel</span><strong>6</strong></div><div class="line"><span>Couleurs</span><strong>6</strong></div><div class="line"><span>Brushing</span><strong>6</strong></div><div class="line"><span>Mariage</span><strong>6</strong></div></section><section class="card"><h2>Catalogue homme : 36 modèles</h2><div class="line"><span>Dégradés</span><strong>7</strong></div><div class="line"><span>Barbe</span><strong>6</strong></div><div class="line"><span>Twists & locks</span><strong>6</strong></div><div class="line"><span>Coupes courtes</span><strong>6</strong></div><div class="line"><span>Couleurs</span><strong>5</strong></div><div class="line"><span>Coiffures de fête</span><strong>6</strong></div></section></div><section class="card dark"><h2>Horaires du salon</h2>Créneaux de 9h00 à 18h00, du lundi au samedi. Fermé le dimanche.</section></div>
+<section class="card" data-view="historique"><h2>Toutes les demandes</h2><div id="history"></div></section>
+<section class="card" data-view="clients"><h2>Clients</h2><div id="clients"></div></section>
+<section class="card" data-view="caisse"><h2>Revenu estimé de toutes les demandes</h2><div class="money" id="all"></div><div id="byService"></div></section>
+<section class="card" data-view="parametres"><h2>Tarifs en FCFA</h2><div id="prices"></div><p><button id="demo" aria-pressed="false">Afficher des données d’exemple</button></p></section>
+<section class="card" data-view="aide"><h2>Aide</h2><p>Le tableau de bord lit les demandes envoyées depuis le site dans ce même navigateur. Les montants sont des estimations basées sur vos tarifs, pas des paiements encaissés.</p></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+// Tarifs « dès » repris du catalogue ; Soins de luxe, Kératine et Forfait marié sont des exemples.
+const DEFAULTS={"Coupes de précision":9000,"Soins capillaires de luxe":20000,"Coloration experte":25000,"Soin kératine":25000,"Afro naturel":14000,"Coupe & brushing":10000,"Tresses africaines":15000,"Coiffure de mariée":30000,"Coupes & dégradés":7500,"Rasage & soin de barbe":7500,"Camouflage des cheveux blancs":15000,"Freeform":18000,"Coiffage":14000,"Forfait marié":30000};
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let prices={...DEFAULTS,...read("silke_tarifs",{})},demo=false;
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const sample=[["Awa","Tresses africaines",1,"10h30"],["Koffi","Coupes & dégradés",1,"15h00"],["Mariam","Coloration experte",2,"15h00"],["Fatou","Coiffure de mariée",3,"9h00"],["Yao","Rasage & soin de barbe",5,"16h30"],["Adjoua","Soin kératine",-3,"12h00"]].map(([n,service,o,time])=>({name:n+" (exemple)",service,date:day(o),time,phone:"exemple "+n}));
+const money=n=>n.toLocaleString("fr-FR")+" FCFA",sum=l=>l.reduce((t,r)=>t+(Number(prices[r.service])||0),0);
+const el=(tag,text="")=>{const e=document.createElement(tag);e.textContent=text;return e};
+const line=(a,b,c)=>{const d=el("div");d.className="line";const left=el("span",a);left.append(el("small",b));d.append(left,el("strong",c));return d};
+const fill=(id,items)=>$(id).replaceChildren(...(items.length?items:[el("p","Rien à afficher pour le moment.")]));
+const when=r=>r.date.split("-").reverse().join("/")+" à "+r.time;
+function render(){
+ const stored=read("silke_reservations",[]);
+ const list=(demo?sample:Array.isArray(stored)?stored:[]).filter(r=>r&&r.name&&r.date&&r.time&&r.service).sort((a,b)=>a.date.localeCompare(b.date)||parseInt(a.time)-parseInt(b.time));
+ const q=$("search").value.trim().toLowerCase(),found=list.filter(r=>[r.name,r.phone,r.service].join(" ").toLowerCase().includes(q));
+ $("note").textContent=demo?"Données fictives, pour aperçu.":"Demandes de ce navigateur, non confirmées.";
+ $("bell").textContent="🔔 "+list.filter(r=>r.date>=day()).length;
+ const days=[0,1,2,3,4,5,6].map(i=>({d:day(i),v:sum(list.filter(r=>r.date===day(i)))})),max=Math.max(1,...days.map(x=>x.v));
+ $("week").textContent=money(days.reduce((t,x)=>t+x.v,0));
+ $("chart").replaceChildren(...days.map(x=>{const c=el("div"),b=el("i");b.style.height=(4+x.v/max*105)+"px";b.title=money(x.v);c.append(b,el("span",new Date(x.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"short"})));return c}));
+ const plan=new Date().getDay()===0?day(1):day();
+ $("planTitle").textContent="Planning du "+plan.split("-").reverse().join("/");
+ const count={};list.forEach(r=>count[r.service]=(count[r.service]||0)+1);
+ const top=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $("split").replaceChildren(...(top.length?top.map(([n,v])=>{const d=el("div",n);d.prepend(el("b",Math.round(v/list.length*100)+"%"));return d}):[el("p","Aucune demande pour le moment.")]));
+ $("bar").replaceChildren(...top.map(([,v],k)=>{const i=el("i");i.style.flex=v;i.style.background=["#8299c4","#e2d296","#e09b93"][k];return i}));
+ fill("today",["9h00","10h30","12h00","13h30","15h00","16h30","18h00"].map(t=>{const r=found.filter(r=>r.date===plan&&r.time===t);return line(t,r.map(x=>x.name+", "+x.service).join(" ; ")||"Libre","")}));
+ fill("history",[...found].reverse().map(r=>line(r.name,r.service+", "+when(r),money(sum([r])))));
+ const people=new Map();found.forEach(r=>{const k=r.phone||r.name;people.set(k,[...(people.get(k)||[]),r])});
+ fill("clients",[...people.values()].map(l=>line(l[0].name,l[0].phone||"",l.length+" demande(s)")));
+ $("all").textContent=money(sum(list));
+ fill("byService",Object.keys(prices).map(s=>[s,list.filter(r=>r.service===s)]).filter(x=>x[1].length).map(([s,l])=>line(s,l.length+" demande(s)",money(sum(l)))));
+}
+function show(){
+ const id=location.hash.slice(1),view=document.querySelector('[data-view="'+id+'"]')?id:"accueil";
+ document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==view);
+ document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+view?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $("title").textContent={accueil:"Silké",historique:"Historique",clients:"Clients",caisse:"Portefeuille",parametres:"Paramètres",aide:"Aide"}[view];
+}
+$("prices").replaceChildren(...Object.keys(DEFAULTS).map(s=>{const l=el("label",s),i=el("input");l.className="line";i.type="number";i.min=0;i.value=prices[s];i.oninput=()=>{prices[s]=Math.max(0,Number(i.value)||0);try{localStorage.setItem("silke_tarifs",JSON.stringify(prices))}catch{}render()};l.append(i);return l}));
+$("demo").onclick=e=>{demo=!demo;e.target.setAttribute("aria-pressed",demo);e.target.textContent=demo?"Revenir aux vraies données":"Afficher des données d’exemple";render()};
+$("search").oninput=()=>{if(!location.hash||location.hash==="#accueil")location.hash="historique";render()};
+$("bell").onclick=()=>location.hash="historique";
+addEventListener("hashchange",show);addEventListener("storage",render);show();render();
+</script></body></html>
