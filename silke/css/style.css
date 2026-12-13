@@ -3963,6 +3963,22 @@
   position: fixed;
   inset: 0px 0px auto;
 }
+.service-price {
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+body[data-profile="homme"] #services li h3,
+body[data-profile="homme"] #services li .service-price,
+body[data-profile="homme"] #services li p,
+body[data-profile="femme"] #services li h3,
+body[data-profile="femme"] #services li .service-price,
+body[data-profile="femme"] #services li p {
+  max-width: 36%;
+}
 @media (prefers-reduced-motion: no-preference) {
   .silke-motion #home h1 {
     animation-duration:;
@@ -4009,8 +4025,11 @@
     translate: 0px;
   }
   .silke-motion #features article > img {
-    scale: 1.12;
+    scale: 1.05;
     translate: 0 var(--image-drift, 0px);
+  }
+  .silke-motion #features article > img.feature-image--reduced-zoom {
+    scale: 1;
   }
   .silke-motion #features [data-revealed="true"] .script-note,
   .silke-motion #offer [data-revealed="true"] .script-note {
@@ -4059,6 +4078,9 @@
   }
   .silke-motion .group:hover .img-zoom {
     transform: scale(1.07);
+  }
+  .silke-motion .group:hover .feature-image--reduced-zoom {
+    transform: scale(1.03);
   }
   .silke-motion #features button span,
   .silke-motion #services button span {
@@ -4646,6 +4668,43 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
+
+  body[data-profile="homme"] .pricing__grid,
+  body[data-profile="femme"] .pricing__grid {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 16px;
+  }
+
+  body[data-profile="homme"] .pricing-card,
+  body[data-profile="femme"] .pricing-card {
+    min-height: 320px;
+    padding: 24px;
+  }
+
+  body[data-profile="homme"] .pricing-card__price,
+  body[data-profile="femme"] .pricing-card__price {
+    margin-top: 20px;
+    font-size: clamp(36px, 3.5vw, 48px);
+  }
+
+  body[data-profile="homme"] .pricing-card__desc,
+  body[data-profile="femme"] .pricing-card__desc {
+    margin-top: 28px;
+  }
+
+  body[data-profile="homme"] .pricing-card__price + .pricing-card__desc,
+  body[data-profile="femme"] .pricing-card__price + .pricing-card__desc {
+    margin-bottom: 20px;
+  }
+
+  body[data-profile="homme"] .pricing-card__btn,
+  body[data-profile="femme"] .pricing-card__btn {
+    height: 48px;
+    padding-left: 26px;
+    padding-right: 26px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -4696,11 +4755,13 @@
 }
 
 .site-header__capsule {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   height: 54px;
   padding-left: 18px;
   padding-right: 18px;
+  border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent);
   border-radius: 999px;
   background-color: color-mix(in oklch, var(--card) 55%, transparent);
   backdrop-filter: blur(12px);
@@ -6355,7 +6416,7 @@
     padding-left: 16px;
     padding-right: 16px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 12px;
     background-color: color-mix(in oklch, var(--card) 55%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -6473,24 +6534,22 @@
     margin-top: 0;
   }
 
-  .hero-mobile-selector .gender-toggle {
-    width: 135px;
-    height: 46px;
+  .hero-mobile-selector .gender-toggle,
+  .mobile-menu__gender .gender-toggle {
+    box-sizing: border-box;
+    width: 144px;
+    min-width: 144px;
+    max-width: 144px;
+    height: 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .hero-mobile-selector .gender-toggle__btn {
-    min-width: 0;
-    min-height: 46px;
-    padding: 0 14px;
-    font-size: 12.5px;
-  }
-
-  .hero-mobile-selector .gender-toggle__btn,
 
   .hero-mobile-selector .gender-toggle__btn,
   .mobile-menu__gender .gender-toggle__btn {
-    min-height: 40px;
-    padding: 0 20px;
+    min-width: 0;
+    width: 100%;
+    min-height: 42px;
+    padding: 0;
     font-size: 12px;
   }
 
