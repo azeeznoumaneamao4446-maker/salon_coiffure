@@ -1,3 +1,31 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: silke-page-exit 180ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: silke-page-enter 320ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes silke-page-exit {
+  to { opacity: 0; }
+}
+
+@keyframes silke-page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 @layer properties {
   @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
     ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
