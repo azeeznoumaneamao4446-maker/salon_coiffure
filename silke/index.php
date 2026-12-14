@@ -181,13 +181,13 @@
                   class="gender-toggle__indicator"
                 ></span>
                 <a
-                  href="index.html"
+                  href="index.php"
                   aria-current="page" class="gender-toggle__btn"
                 >
                   Femme
                 </a>
                 <a
-                  href="homme.html"
+                  href="homme.php"
                   class="gender-toggle__btn"
                 >
                   Homme
@@ -282,14 +282,14 @@
                         class="gender-toggle__indicator"
                       ></span>
                       <a
-                        href="index.html"
+                        href="index.php"
                         aria-current="page"
                         class="gender-toggle__btn"
                       >
                         Femme
                       </a>
                       <a
-                        href="homme.html"
+                        href="homme.php"
                         class="gender-toggle__btn"
                       >
                         Homme
@@ -1431,14 +1431,14 @@
             class="gender-toggle__indicator"
           ></span>
           <a
-            href="index.html"
+            href="index.php"
             aria-current="page"
             class="gender-toggle__btn"
           >
             Femme
           </a>
           <a
-            href="homme.html"
+            href="homme.php"
             class="gender-toggle__btn"
           >
             Homme

@@ -22,15 +22,15 @@ function makeElement(tag, className = "", text = "") {
 function getBookingContext() {
   const params = new URLSearchParams(window.location.search);
   const requestedFrom = params.get("from");
-  const from = requestedFrom === "homme.html" || requestedFrom === "index.html"
+  const from = requestedFrom === "homme.php" || requestedFrom === "index.php"
     ? requestedFrom
-    : window.location.pathname.endsWith("homme.html")
-      ? "homme.html"
-      : "index.html";
+    : window.location.pathname.endsWith("homme.php")
+      ? "homme.php"
+      : "index.php";
   const requestedProfile = params.get("profil");
   const profile = requestedProfile === "homme" || requestedProfile === "femme"
     ? requestedProfile
-    : from === "homme.html"
+    : from === "homme.php"
       ? "homme"
       : "femme";
   const requestedService = params.get("service") || "";

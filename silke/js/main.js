@@ -144,14 +144,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeProfile = requestedProfile === "homme"
       || requestedProfile === "femme"
       ? requestedProfile
-      : params.get("from") === "homme.html"
+      : params.get("from") === "homme.php"
         ? "homme"
         : document.body.dataset.profile === "homme"
           ? "homme"
           : "femme";
     const activePath = document.body.dataset.bookingPage === "true"
       ? new URL(
-        activeProfile === "homme" ? "homme.html" : "index.html",
+        activeProfile === "homme" ? "homme.php" : "index.php",
         window.location.href,
       ).pathname
       : window.location.pathname;
@@ -258,9 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const bookingProfile = profil === "homme" || profil === "femme"
       ? profil
       : profile;
-    const from = window.location.pathname.endsWith("/homme.html")
-      ? "homme.html"
-      : "index.html";
+    const from = window.location.pathname.endsWith("/homme.php")
+      ? "homme.php"
+      : "index.php";
 
     if (window.matchMedia(MOBILE_QUERY).matches) {
       const params = [];
@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (heure) params.push(`heure=${encodeURIComponent(heure)}`);
       params.push(`profil=${encodeURIComponent(bookingProfile)}`);
       params.push(`from=${encodeURIComponent(from)}`);
-      window.location.href = `reservation_mobile.html?${params.join("&")}`;
+      window.location.href = `reservation_mobile.php?${params.join("&")}`;
       return;
     }
 
