@@ -13,10 +13,10 @@
       (() => {
         const params = new URLSearchParams(window.location.search);
         const requestedFrom = params.get("from");
-        const from = requestedFrom === "homme.html"
-          || requestedFrom === "index.html"
+        const from = requestedFrom === "homme.php"
+          || requestedFrom === "index.php"
           ? requestedFrom
-          : "index.html";
+          : "index.php";
         const desktop = window.matchMedia("(min-width: 768px)");
         let redirected = false;
         const returnToDesktop = () => {
@@ -150,7 +150,7 @@
           <div class="site-header__bar">
             <div class="site-header__capsule site-header__capsule--main">
               <a
-                href="index.html#home"
+                href="index.php#home"
                 aria-label="Silké Hair Spa — accueil"
                 class="inline-flex flex-col leading-none"
               >
@@ -166,12 +166,12 @@
                 class="site-header__nav"
               >
                 <ul class="site-header__links">
-                  <li><a href="index.html#home">Accueil</a></li>
-                  <li><a href="index.html#services">Services</a></li>
-                  <li><a href="index.html#pricing">Tarifs</a></li>
-                  <li><a href="index.html#artists">Artistes</a></li>
-                  <li><a href="index.html#reviews">Avis</a></li>
-                  <li><a href="index.html#contact">Contact</a></li>
+                  <li><a href="index.php#home">Accueil</a></li>
+                  <li><a href="index.php#services">Services</a></li>
+                  <li><a href="index.php#pricing">Tarifs</a></li>
+                  <li><a href="index.php#artists">Artistes</a></li>
+                  <li><a href="index.php#reviews">Avis</a></li>
+                  <li><a href="index.php#contact">Contact</a></li>
                 </ul>
               </nav>
               <button
@@ -201,13 +201,13 @@
                   class="gender-toggle__indicator"
                 ></span>
                 <a
-                  href="index.html"
+                  href="index.php"
                   class="gender-toggle__btn"
                 >
                   Femme
                 </a>
                 <a
-                  href="homme.html"
+                  href="homme.php"
                   class="gender-toggle__btn"
                 >
                   Homme
@@ -227,7 +227,7 @@
             <a
               class="reservation-back"
               data-booking-back
-              href="index.html"
+              href="index.php"
             >
               ← Retour
             </a>
@@ -281,7 +281,7 @@
           <nav class="sk-nav" aria-label="Footer">
             <div class="sk-top">
               <div class="sk-col">
-                <a class="sk-home " href="index.html#home">
+                <a class="sk-home " href="index.php#home">
                   Silké Hair Spa — home
                 </a>
                 <p>Hair cuts, color &amp; care</p>
@@ -318,7 +318,7 @@
               </div>
               <div class="sk-row sk-row-legal">
                 <p>© 2026 Silké Hair Spa. All rights reserved.</p>
-                <a class="sk-link sk-privacy" href="index.html#contact">
+                <a class="sk-link sk-privacy" href="index.php#contact">
                   Privacy Policy
                 </a>
               </div>
@@ -339,16 +339,16 @@
             aria-hidden="true"
             class="gender-toggle__indicator"
           ></span>
-          <a href="index.html" class="gender-toggle__btn">Femme</a>
-          <a href="homme.html" class="gender-toggle__btn">Homme</a>
+          <a href="index.php" class="gender-toggle__btn">Femme</a>
+          <a href="homme.php" class="gender-toggle__btn">Homme</a>
         </nav>
       </div>
-      <a href="index.html#home">Accueil</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#pricing">Tarifs</a>
-      <a href="index.html#artists">Artistes</a>
-      <a href="index.html#reviews">Avis</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.php#home">Accueil</a>
+      <a href="index.php#services">Services</a>
+      <a href="index.php#pricing">Tarifs</a>
+      <a href="index.php#artists">Artistes</a>
+      <a href="index.php#reviews">Avis</a>
+      <a href="index.php#contact">Contact</a>
       <a class="mobile-menu__booking" href="#booking-form-slot">
         Prendre rendez-vous
       </a>
