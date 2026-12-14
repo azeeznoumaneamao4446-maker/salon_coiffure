@@ -6164,6 +6164,19 @@ body[data-profile="femme"] #services li p {
   font-size: 12px;
   line-height: 1.5;
 }
+.booking-status--success {
+  animation: booking-success-appear 360ms ease-out both;
+}
+@keyframes booking-success-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .booking-error:empty,
 .booking-status:empty {
   display: none;
@@ -6174,6 +6187,11 @@ body[data-profile="femme"] #services li p {
   color: var(--muted-foreground);
   font-size: 12px;
   text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-status--success {
+    animation: none;
+  }
 }
 .booking-consent {
   display: flex;
