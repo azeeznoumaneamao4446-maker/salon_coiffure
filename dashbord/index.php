@@ -1,3 +1,5 @@
+<?php
+?>
 <!doctype html>
 <html lang="fr">
 <head>
@@ -141,8 +143,8 @@
       </header>
 
       <div class="welcome" id="overview-welcome">
-        <div><h1>Bonjour, <span>Silké</span></h1><p>Voici les demandes enregistrées sur cet appareil.</p></div>
-        <span class="scope-pill">Données locales du navigateur</span>
+            <div><h1>Bonjour, <span>Silké</span></h1><p>Voici les demandes enregistrées sur cet appareil.</p></div>
+            <span class="scope-pill">Données locales du navigateur</span>
       </div>
 
       <section data-view="accueil">
@@ -212,10 +214,6 @@
     "use strict";
     const STORAGE_KEY = "silke_reservations";
     const $ = (id) => document.getElementById(id);
-    const localDate = (date = new Date()) => {
-      const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      return `${copy.getFullYear()}-${String(copy.getMonth() + 1).padStart(2, "0")}-${String(copy.getDate()).padStart(2, "0")}`;
-    };
     const readReservations = () => {
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -224,6 +222,10 @@
       } catch {
         return [];
       }
+    };
+    const localDate = (date = new Date()) => {
+      const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      return `${copy.getFullYear()}-${String(copy.getMonth() + 1).padStart(2, "0")}-${String(copy.getDate()).padStart(2, "0")}`;
     };
     const make = (tag, className, text) => {
       const element = document.createElement(tag);

@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Charge le module uniquement lorsque la page d'accueil est en mode desktop.
   const loadBookingModule = () => {
     if (!bookingModulePromise) {
-      bookingModulePromise = import("./booking.js?v=2").catch((error) => {
+      bookingModulePromise = import("./booking.js?v=8").catch((error) => {
         bookingModulePromise = undefined;
         throw error;
       });

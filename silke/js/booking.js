@@ -6,8 +6,7 @@ import {
   selectService,
   sendReservation,
   times,
-  whatsappUrl,
-} from "./reservation.js?v=2";
+} from "./reservation.js?v=6";
 
 const draftPrefix = "silke_reservation_draft_";
 
@@ -86,10 +85,13 @@ function addField(fields, definition, serviceOptions) {
   } else if (definition.name === "service" || definition.name === "time") {
     control = makeElement("select");
     const options = definition.name === "service"
-      ? serviceOptions
+      ? ["", ...serviceOptions]
       : ["", ...times];
     options.forEach((value) => {
-      const option = makeElement("option", "", value || "Choisir une heure");
+      const placeholder = definition.name === "service"
+        ? "Choisir un service"
+        : "Choisir une heure";
+      const option = makeElement("option", "", value || placeholder);
       option.value = value;
       control.append(option);
     });
@@ -118,89 +120,6 @@ function addField(fields, definition, serviceOptions) {
   control.name = definition.name;
   fields.append(field);
   return control;
-}
-
-// Adds a label-value pair to the safe text-only confirmation summary.
-function addSummaryRow(summary, labelText, value) {
-  const row = makeElement("div");
-  const label = makeElement("dt", "", labelText);
-  const detail = makeElement("dd", "", value);
-  row.append(label, detail);
-  summary.append(row);
-}
-
-// Escapes text according to the iCalendar text-value rules.
-function escapeCalendarText(value) {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
-    .replace(/,/g, "\\,")
-    .replace(/;/g, "\\;");
-}
-
-// Builds a calendar download for the validated appointment request.
-function createCalendarLink(data) {
-  const [year, month, day] = data.date.split("-");
-  const [hour, minute] = data.time.match(/\d+/g) || ["9", "0"];
-  const dateTime = `${year}${month}${day}T${hour.padStart(2, "0")}`
-    + `${minute.padStart(2, "0")}00`;
-  const description = escapeCalendarText(
-    `${data.service}, ${data.name}, ${data.phone}`,
-  );
-  const calendar = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Silke Hair Spa//Reservation//FR",
-    "BEGIN:VEVENT",
-    `DTSTART:${dateTime}`,
-    "DURATION:PT1H",
-    `SUMMARY:${escapeCalendarText(`Silké Hair Spa - ${data.service}`)}`,
-    `DESCRIPTION:${description}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-  const link = makeElement(
-    "a",
-    "booking-submit booking-calendar",
-    "Ajouter à mon calendrier",
-  );
-  link.href = URL.createObjectURL(
-    new Blob([calendar], { type: "text/calendar;charset=utf-8" }),
-  );
-  link.download = "rendez-vous-silke.ics";
-  link.addEventListener("click", () => {
-    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  });
-  return link;
-}
-
-// Shows the validated request summary and its return, WhatsApp and calendar links.
-function showConfirmation(container, data, context, warning) {
-  const confirmation = container.querySelector(".booking-confirmation");
-  const heading = confirmation.querySelector("h2");
-  const summary = confirmation.querySelector(".booking-summary");
-  const whatsapp = confirmation.querySelector(".booking-whatsapp");
-  const calendar = createCalendarLink(data);
-  const home = confirmation.querySelector(".booking-home");
-  const warningText = confirmation.querySelector(".booking-draft-warning");
-  const actions = confirmation.querySelector(".booking-actions");
-
-  summary.replaceChildren();
-  addSummaryRow(summary, "Nom", data.name);
-  addSummaryRow(summary, "Téléphone", data.phone);
-  addSummaryRow(summary, "Service", data.service);
-  addSummaryRow(summary, "Date", data.date);
-  addSummaryRow(summary, "Heure", data.time);
-  if (data.email) addSummaryRow(summary, "Email", data.email);
-  if (data.message) addSummaryRow(summary, "Message", data.message);
-
-  whatsapp.href = whatsappUrl(data);
-  home.href = `${context.from}#home`;
-  warningText.textContent = warning;
-  actions.replaceChildren(whatsapp, calendar, home);
-  container.querySelector(".booking-form").hidden = true;
-  confirmation.hidden = false;
-  heading.focus();
 }
 
 // Restores safe field values from the current tab's draft.
@@ -268,7 +187,6 @@ function saveDraft(form, profile, status) {
 // Connects field feedback, draft persistence, validation and submission.
 function initRenderedForm(container, context) {
   const form = container.querySelector(".booking-form");
-  const confirmation = container.querySelector(".booking-confirmation");
   const status = form.querySelector(".booking-status");
   const counter = form.querySelector(".booking-counter");
   const message = form.elements.namedItem("message");
@@ -312,6 +230,8 @@ function initRenderedForm(container, context) {
       field.removeAttribute("aria-invalid");
     });
     status.textContent = "";
+    status.classList.remove("booking-status--success");
+    status.setAttribute("role", "alert");
 
     if (!result.success) {
       for (const issue of result.error.issues) {
@@ -330,16 +250,23 @@ function initRenderedForm(container, context) {
     submit.setAttribute("aria-busy", "true");
     submit.textContent = "Enregistrement…";
     try {
-      const data = await sendReservation(result.data);
-      let warning = "";
-      try {
-        sessionStorage.removeItem(`${draftPrefix}${context.profile}`);
-      } catch (error) {
-        console.error("Impossible d'effacer le brouillon de réservation.", error);
-        warning = "La demande est enregistrée, mais le brouillon n'a pas pu "
-          + "être effacé.";
+      await sendReservation(result.data);
+      if (typeof window.afficherSucces === "function") {
+        window.afficherSucces(
+          "Demande enregistrée",
+          "Votre demande de réservation a bien été enregistrée.",
+        );
       }
-      showConfirmation(container, data, context, warning);
+      form.reset();
+      counter.textContent = "0 / 500";
+      form.elements.namedItem("date").min = localDate();
+      saveDraft(form, context.profile, status);
+      const draftWarning = status.textContent;
+      status.textContent = draftWarning
+        ? `Votre demande a bien été soumise. ${draftWarning}`
+        : "Votre demande a bien été soumise.";
+      status.classList.add("booking-status--success");
+      status.setAttribute("role", "status");
     } catch (error) {
       console.error("Impossible d'enregistrer la demande de réservation.", error);
       status.textContent
@@ -352,15 +279,6 @@ function initRenderedForm(container, context) {
     }
   });
 
-  confirmation.querySelector(".booking-new").addEventListener("click", () => {
-    form.reset();
-    counter.textContent = "0 / 500";
-    confirmation.hidden = true;
-    form.hidden = false;
-    form.elements.namedItem("date").min = localDate();
-    form.elements.namedItem("name").focus();
-    saveDraft(form, context.profile, status);
-  });
 }
 
 // Constructs the shared reservation form inside the supplied container.
@@ -376,7 +294,6 @@ export function renderBookingForm(container) {
   const fields = makeElement("div", "booking-fields");
   const form = makeElement("form", "booking-form");
   const status = makeElement("p", "booking-status");
-  const confirmation = makeElement("div", "booking-confirmation");
   const info = document.querySelector("[data-reservation-intro]");
 
   container.replaceChildren();
@@ -463,54 +380,12 @@ export function renderBookingForm(container) {
   consentError.id = "booking-consent-error";
   consentError.setAttribute("aria-live", "polite");
   status.setAttribute("role", "alert");
-  form.append(consentError, status);
+  form.append(consentError);
 
   const submit = makeElement("button", "booking-submit", "Envoyer ma demande");
   submit.type = "submit";
-  form.append(submit);
+  form.append(submit, status);
   container.append(form);
-
-  const heading = makeElement(
-    "h2",
-    "font-display-tight",
-    "Merci ! Demande reçue.",
-  );
-  heading.id = "booking-confirmation-title";
-  heading.tabIndex = -1;
-  const summary = makeElement("dl", "booking-summary");
-  const localNote = makeElement(
-    "p",
-    "booking-local-note",
-    "Demande enregistrée sur cet appareil uniquement.",
-  );
-  const actions = makeElement("div", "booking-actions");
-  const whatsapp = makeElement(
-    "a",
-    "booking-submit booking-whatsapp",
-    "Confirmer par WhatsApp",
-  );
-  whatsapp.target = "_blank";
-  whatsapp.rel = "noopener noreferrer";
-  const home = makeElement(
-    "a",
-    "booking-home",
-    "Retour à l'accueil",
-  );
-  const warning = makeElement("p", "booking-draft-warning");
-  const newRequest = makeElement(
-    "button",
-    "booking-new",
-    "Faire une nouvelle demande",
-  );
-  newRequest.type = "button";
-  actions.append(whatsapp);
-  confirmation.id = "booking-confirmation";
-  confirmation.hidden = true;
-  confirmation.setAttribute("role", "status");
-  confirmation.setAttribute("aria-labelledby", heading.id);
-  confirmation.append(heading, summary, localNote, warning, actions);
-  confirmation.append(newRequest);
-  container.append(confirmation);
 
   initRenderedForm(container, context);
   return form;

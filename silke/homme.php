@@ -1,4 +1,12 @@
-﻿<!doctype html>
+﻿<?php 
+
+
+
+
+
+
+?>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
@@ -14,6 +22,7 @@
     <link rel="stylesheet" href="css/style.css?v=26" />
     <link rel="stylesheet" href="css/calendar.css" />
     <link rel="stylesheet" href="css/footer.css?v=15" />
+    <link rel="stylesheet" href="css/message-validation.css?v=2" />
     <style>
       .reveal {
         opacity: 0;
@@ -1458,7 +1467,8 @@
         Prendre rendez-vous
       </a>
     </nav>
-    <script type="module" src="js/main.js?v=14"></script>
+    <script src="js/message-validation.js?v=1"></script>
+    <script type="module" src="js/main.js?v=19"></script>
     <script src="js/calendar.js?v=2" defer></script>
     <script src="js/footer.js?v=11"></script>
   </body>

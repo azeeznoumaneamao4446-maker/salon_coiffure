@@ -1,3 +1,9 @@
+<?php
+
+
+
+
+?>
 <!doctype html>
 <html lang="fr">
   <head>
@@ -59,6 +65,7 @@
     <link rel="stylesheet" href="css/style.css?v=11" />
     <link rel="stylesheet" href="css/footer.css?v=10" />
     <link rel="stylesheet" href="css/booking.css" />
+    <link rel="stylesheet" href="css/message-validation.css?v=2" />
     <style>
       #m-menu {
         position: fixed;
@@ -274,7 +281,7 @@
           <nav class="sk-nav" aria-label="Footer">
             <div class="sk-top">
               <div class="sk-col">
-                <a class="sk-home" href="index.html#home">
+                <a class="sk-home " href="index.html#home">
                   Silké Hair Spa — home
                 </a>
                 <p>Hair cuts, color &amp; care</p>
@@ -346,8 +353,9 @@
         Prendre rendez-vous
       </a>
     </nav>
-    <script type="module" src="js/main.js?v=14"></script>
-    <script type="module" src="js/booking.js?v=2"></script>
+    <script src="js/message-validation.js?v=1"></script>
+    <script type="module" src="js/main.js?v=19"></script>
+    <script type="module" src="js/booking.js?v=8"></script>
     <script src="js/footer.js?v=11"></script>
   </body>
 </html>

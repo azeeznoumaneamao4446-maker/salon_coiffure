@@ -1,0 +1,129 @@
+.toast-succes {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  overflow: hidden;
+  padding: 16px 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  opacity: 0;
+  transform: translateX(calc(100% + 20px));
+  transition: opacity 350ms ease, transform 450ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.toast-succes.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-succes.is-leaving {
+  opacity: 0;
+  transform: translateX(calc(100% + 20px));
+}
+
+.toast-succes .toast-succes__icon {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1.5px solid var(--script);
+  border-radius: 50%;
+  background: var(--script);
+}
+
+.toast-succes .toast-succes__icon::after {
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--script);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  animation: toast-succes-wave 700ms ease-out 180ms;
+}
+
+.toast-succes .toast-succes__icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: var(--primary-foreground);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.toast-succes .toast-succes__check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: toast-succes-check 420ms ease-out 120ms forwards;
+}
+
+.toast-succes .toast-succes__content {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.toast-succes .toast-succes__title {
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.toast-succes .toast-succes__message {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.toast-succes .toast-succes__timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--script);
+  transform: scaleX(1);
+  transform-origin: left;
+  animation: toast-succes-time 3s linear forwards;
+}
+
+@keyframes toast-succes-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes toast-succes-wave {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes toast-succes-time {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-succes {
+    top: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+}

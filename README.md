@@ -48,6 +48,12 @@ php -S 127.0.0.1:8000
 Ouvrez ensuite `http://127.0.0.1:8000`. La page affiche les prestations
 enregistrées dans la table `prestation`.
 
+## Formulaires de réservation
+
+Les demandes sont enregistrées dans le stockage local du navigateur sous la
+clé `silke_reservations`. Le tableau de bord lit cette même clé : les demandes
+sont visibles dans le même navigateur et sur le même appareil, sans SQL.
+
 ## Protections en place
 
 - Accès à la base via PDO en `utf8mb4`, exceptions activées et émulation des

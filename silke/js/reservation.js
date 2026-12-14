@@ -101,13 +101,12 @@ export function selectService(form, requested, profile = "femme") {
   if (match) select.value = match[1];
 }
 
-// Point d'intégration : remplacer le stockage local par un envoi validé côté serveur.
-// Aucun email ni rendez-vous confirmé n'est envoyé par cette version sans serveur.
+// Enregistre la demande validée dans le stockage local partagé avec le tableau de bord.
 export async function sendReservation(input) {
   const data = reservationSchema().parse(input);
   const stored = localStorage.getItem("silke_reservations");
   const previous = stored ? JSON.parse(stored) : [];
-  if (!Array.isArray(previous)) throw new Error("Stockage invalide");
+  if (!Array.isArray(previous)) throw new Error("Stockage local invalide.");
   previous.push({ ...data, createdAt: new Date().toISOString() });
   localStorage.setItem("silke_reservations", JSON.stringify(previous));
   return data;
